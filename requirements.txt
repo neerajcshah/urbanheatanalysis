@@ -1,0 +1,6 @@
+flask
+flask-cors
+rasterio
+numpy
+geopandas
+shapely
