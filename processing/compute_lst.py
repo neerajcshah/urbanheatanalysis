@@ -18,13 +18,13 @@ import json
 import re
 
 # --- File paths ---
-data_dir = os.path.join(os.path.dirname(__file__), '../data')
+data_dir = os.path.join(os.path.dirname(__file__), '../data/sf')
 b10_path = os.path.join(data_dir, 'LC09_L1TP_044034_20250730_20250730_02_T1_B10.TIF')
 mtl_path = os.path.join(data_dir, 'LC09_L1TP_044034_20250730_20250730_02_T1_MTL.txt')
-sf_boundary_path = os.path.join(data_dir, 'boundaries/sf_boundary.geojson')
+sf_boundary_path = os.path.join(os.path.dirname(__file__), '../data/boundaries/sf_boundary.geojson')
 
-urban_out = os.path.join(data_dir, 'urban_temp.tif')
-rural_out = os.path.join(data_dir, 'rural_temp.tif')
+urban_out = os.path.join(os.path.dirname(__file__), '../data/urban_temp.tif')
+rural_out = os.path.join(os.path.dirname(__file__), '../data/rural_temp.tif')
 
 # --- Parse MTL.txt for constants ---
 def get_const(pattern, text):
@@ -68,10 +68,18 @@ rural_temp = k2 / np.log((k1 / (rural_img[0] * mult + off)) + 1)
 # --- Save outputs as GeoTIFFs ---
 meta.update({"dtype": 'float32', "count": 1})
 
-with rasterio.open(urban_out, 'w', **meta, transform=urban_transform, height=urban_temp.shape[0], width=urban_temp.shape[1]) as dst:
+# Save urban
+meta["transform"] = urban_transform
+meta["height"] = urban_temp.shape[0]
+meta["width"] = urban_temp.shape[1]
+with rasterio.open(urban_out, 'w', **meta) as dst:
     dst.write(urban_temp.astype('float32'), 1)
 
-with rasterio.open(rural_out, 'w', **meta, transform=rural_transform, height=rural_temp.shape[0], width=rural_temp.shape[1]) as dst:
+# Save rural
+meta["transform"] = rural_transform
+meta["height"] = rural_temp.shape[0]
+meta["width"] = rural_temp.shape[1]
+with rasterio.open(rural_out, 'w', **meta) as dst:
     dst.write(rural_temp.astype('float32'), 1)
 
 # --- Print mean temperatures ---

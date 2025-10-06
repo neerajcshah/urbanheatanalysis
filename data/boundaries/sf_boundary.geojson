@@ -1,0 +1,21 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "San Francisco" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-122.5247, 37.7081],
+            [-122.3570, 37.7081],
+            [-122.3570, 37.8324],
+            [-122.5247, 37.8324],
+            [-122.5247, 37.7081]
+          ]
+        ]
+      }
+    }
+  ]
+}
